@@ -8,7 +8,7 @@ return [
     'title' => 'Pizze',
 
     'app-url' => env('APP_URL', 'http://localhost:8085'),
-    'port' => 8086,
+    'port' => env('APP_PORT', 8085),
 
     'days' => [
         Day::SUNDAY,
