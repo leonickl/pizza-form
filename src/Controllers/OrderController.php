@@ -7,6 +7,8 @@ use App\Models\Order;
 use PXP\Auth\Auth;
 use PXP\Http\Response\Redirect;
 use PXP\Http\Response\Response;
+use App\Models\User;
+use PXP\Auth\Lib\Mail;
 
 class OrderController
 {
@@ -46,12 +48,23 @@ class OrderController
                     ->map(fn ($day) => Day::from((int) $day)),
             );
 
+        $order = Order::create(
+            ...$data->toArray(),
+            ...$person->toArray(),
+            paid: false,
+        );
+
+        User::allAdmins()->each(function ($admin) use ($user, $person) {
+            $name = $user ? $user->name() : $person->name;
+
+            new Mail(
+                subject: "Neue Bestellung von '$name'",
+                body: "$name hat gerade eine Pizza bestellt.",
+            )->send($admin->email, $admin->name);
+        });
+
         return Redirect::route('main', [
-            'order' => Order::create(
-                ...$data->toArray(),
-                ...$person->toArray(),
-                paid: false,
-            ),
+            'order' => $order,
         ]);
     }
 }

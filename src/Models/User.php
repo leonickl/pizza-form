@@ -4,9 +4,16 @@ namespace App\Models;
 
 use PXP\Auth\Models\User as BaseUser;
 use PXP\Ds\Vector;
+use PXP\Auth\Enums\Role;
 
 class User extends BaseUser
 {
+    public static function allAdmins(): Vector
+    {
+        return self::all()
+            ->filter(fn ($user) => $user->is(Role::ADMIN));
+    }
+
     /**
      * @return Vector<Order>
      */
