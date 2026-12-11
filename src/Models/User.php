@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use PXP\Auth\Enums\Role;
 use PXP\Auth\Models\User as BaseUser;
 use PXP\Ds\Vector;
-use PXP\Auth\Enums\Role;
 
 class User extends BaseUser
 {

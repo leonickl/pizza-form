@@ -4,11 +4,11 @@ namespace App\Controllers;
 
 use App\Day;
 use App\Models\Order;
+use App\Models\User;
 use PXP\Auth\Auth;
+use PXP\Auth\Lib\Mail;
 use PXP\Http\Response\Redirect;
 use PXP\Http\Response\Response;
-use App\Models\User;
-use PXP\Auth\Lib\Mail;
 
 class OrderController
 {
