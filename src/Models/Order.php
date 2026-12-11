@@ -23,6 +23,7 @@ class Order extends Model
     protected string $table = 'orders';
 
     /**
+     * @param list<string> $columns
      * @return Vector<static>
      */
     public static function all(array $columns = ['*']): Vector
