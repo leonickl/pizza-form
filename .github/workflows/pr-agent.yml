@@ -14,4 +14,11 @@ jobs:
       uses: the-pr-agent/pr-agent@main
       env:
         OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.OPENAI_TOKEN }}
+        OPENAI.API_BASE: ${{ secrets.OPENAI_BASE }}
+        config.model: "openai/claude-sonnet-5-5"
+        config.fallback_models: '["openai/deepseek-v4-pro"]'
+        config.custom_model_max_tokens: "200000"
+        github_action_config.auto_review: "true"
+        github_action_config.auto_describe: "true"
+        github_action_config.auto_improve: "false"
